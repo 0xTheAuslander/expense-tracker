@@ -41,20 +41,20 @@ use App\Models\Helpers;
  if (! empty($transactions)): ?>
                     <?php foreach($transactions as $transaction): ?>
                         <tr>
-                            <td><?= Helpers::formatDate($transaction['date']) ?></td>
+                            <td><?= App\Helpers\Formatter::date($transaction['date']) ?></td>
                             <td><?= $transaction['checkNumber'] ?></td>
                             <td><?= $transaction['description'] ?></td>
                             <td>
                                 <?php if ($transaction['amount'] < 0): ?>
                                     <span style="color: red;">
-                                        <?= Helpers::formatDollarAmount($transaction['amount']) ?>
+                                        <?= App\Helpers\Formatter::currency($transaction['amount']) ?>
                                     </span>
                                 <?php elseif ($transaction['amount'] > 0): ?>
                                     <span style="color: green;">
-                                        <?= Helpers::formatDollarAmount($transaction['amount']) ?>
+                                        <?= App\Helpers\Formatter::currency($transaction['amount']) ?>
                                     </span>
                                 <?php else: ?>
-                                    <?= Helpers::formatDollarAmount($transaction['amount']) ?>
+                                    <?= App\Helpers\Formatter::currency($transaction['amount']) ?>
                                 <?php endif ?>
                             </td>
                         </tr>
@@ -64,15 +64,15 @@ use App\Models\Helpers;
             <tfoot>
                 <tr>
                     <th colspan="3">Total Income:</th>
-                    <td><?= Helpers::formatDollarAmount($totals['totalIncome'] ?? 0) ?></td>
+                    <td><?= App\Helpers\Formatter::currency($totals['totalIncome'] ?? 0) ?></td>
                 </tr>
                 <tr>
                     <th colspan="3">Total Expense:</th>
-                    <td><?= Helpers::formatDollarAmount($totals['totalExpense'] ?? 0) ?></td>
+                    <td><?= App\Helpers\Formatter::currency($totals['totalExpense'] ?? 0) ?></td>
                 </tr>
                 <tr>
                     <th colspan="3">Net Total:</th>
-                    <td><?= Helpers::formatDollarAmount($totals['netTotal'] ?? 0) ?></td>
+                    <td><?= App\Helpers\Formatter::currency($totals['netTotal'] ?? 0) ?></td>
                 </tr>
             </tfoot>
         </table>

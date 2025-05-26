@@ -32,6 +32,7 @@ class Router
         return $this->routes;
     }
 
+    // resolve() returns the string output of the controller action (it may invoke a view internally).
     public function resolve(string $requestUri, string $requestMethod)
     {
         $route = explode('?', $requestUri)[0];

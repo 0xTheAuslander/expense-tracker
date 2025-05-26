@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Core;
 
 use App\Exceptions\ViewNotFoundException;
+use App\Helpers\Formatter;
 
 class View
 {

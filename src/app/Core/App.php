@@ -21,10 +21,15 @@ class App
         return static::$db;
     }
 
+    // run() calls the router to resolve the route for the incoming request.
     public function run()
     {
         try {
-            echo $this->router->resolve($this->request['uri'], strtolower($this->request['method']));
+            // Resolve route → call controller → get string output
+            echo $this->router->resolve(
+                $this->request['uri'], 
+                strtolower($this->request['method'])
+            );
         } catch (RouteNotFoundException) {
             http_response_code(404);
 
